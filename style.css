@@ -1038,3 +1038,13 @@ dialog::backdrop {
   .screen-strip { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
   .screen-strip figure { flex:0 0 70%; scroll-snap-align:start; }
 }
+
+.deck-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.3vw,34px)}
+.deck-grid a {display:flex;align-items:flex-start;flex-direction:column;color:inherit;text-decoration:none}
+.deck-grid img {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border:1px solid #cacbc2}
+.deck-grid small {font-size:13px;color:#555e56;margin-top:14px}
+.deck-grid h3 {font-size:clamp(21px,2.1vw,31px);letter-spacing:-.035em;margin:5px 0}
+.deck-grid p {font-size:15px;line-height:1.6;margin:0 0 12px}
+.deck-grid a>span {margin-top:auto;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.deck-grid a:hover h3 {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.deck-grid {grid-template-columns:1fr;gap:26px}}
