@@ -72,6 +72,7 @@ function render() {
     get('title').textContent = work.title;
     get('format').textContent = work.format;
     get('intro').textContent = work.intro;
+    get('full-pdf').href = 'originals/' + key + '.pdf';
     get('select').replaceChildren(...work.slides.map(([name], i) => new Option((i+1) + ' · ' + name, i+1)));
     document.querySelectorAll('nav a').forEach(a => {
       if (a.hash === '#' + key) a.setAttribute('aria-current', 'page');
@@ -81,7 +82,10 @@ function render() {
   activeKey = key;
   currentPage = page;
   const [name, caption] = work.slides[page-1];
-  get('frame').src = 'frames/' + key + '-' + String(page).padStart(2,'0') + '.webp';
+  get('frame').src = 'frames/' + key + '-' + String(page).padStart(2,'0') + '.webp?view=full';
+  const hasVideo = key === 'kotonoha' && page === 9;
+  get('demo').hidden = !hasVideo;
+  if (!hasVideo) get('video').pause();
   get('frame').alt = work.title + '，第 ' + page + ' 页。' + caption;
   get('name').textContent = name;
   get('caption').textContent = caption;
