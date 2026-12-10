@@ -668,6 +668,7 @@ dialog::backdrop {
   background:#e1e8b7;
   border-color:#88965d;
 }
+.beauty-film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #151515; }
 .evidence figure {
   margin:14px 0;
 }

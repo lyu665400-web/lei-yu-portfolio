@@ -157,6 +157,10 @@ function renderCase(id) {
     actions.append(note);
     content.querySelector('.case-question').after(actions);
   }
+  if (id === 'beauty') {
+    const film = document.querySelector('#beauty-film').content.cloneNode(true);
+    content.querySelector('.case-actions').after(film);
+  }
   if (id === 'persian') {
     const screens = document.querySelector('#persian-screens').content.cloneNode(true);
     content.querySelector('.case-actions').after(screens);
@@ -184,6 +188,7 @@ function syncCase() {
     } else document.querySelector('#case-title').focus({preventScroll:true});
   } else if (dialog.open) {
     activeCase = '';
+    content.querySelector('video')?.pause();
     dialog.close();
     (opener || document.querySelector('.feature')).focus({preventScroll:true});
     opener = null;
