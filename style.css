@@ -1049,8 +1049,3 @@ dialog::backdrop {
 .deck-grid a>span {margin-top:auto;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .deck-grid a:hover h3 {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.deck-grid {grid-template-columns:1fr;gap:26px}}
-
-.case-body details.route{margin:.35rem 0;padding:.72rem .9rem;border-left:3px solid #838c68;background:#f0f2e8;color:#293627}
-.case-body .route summary{cursor:pointer;font-size:.95rem;font-weight:600;line-height:1.55}
-.case-body .route p{margin:.6rem 0 .2rem;line-height:1.8}
-.case-body .route[open]{background:#eaf0e1}

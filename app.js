@@ -3,59 +3,53 @@
 const projects = {
   persian: {
     name: 'XISU Vocab: Persian', role: '产品负责人', date: '2025.11 — 至今',
-    question: "高校小语种教学小程序｜把教材、课堂作业和课后复习连起来",
+    question: '答错的词，怎样重新回到下一轮练习？',
     metrics: [['约 8,889', '条词汇'], ['180', '个词表'], ['8', '个版本'], ['15', '名试用学生']],
-    context: "老师按教材进度布置本课词汇，学生课后需要找到同一组词，再针对不会的部分多练几次。我的设计从双方都能指认的“这一课”开始。",
-    decision: "我将专业词库按教材、等级和主题组织。跟课时按课次找词，自学时按等级或主题选词。练习页每次只出一题，答错的词按题型归类，复练答对后移出。用 Cursor 和 Codex 辅助开发，逐项验收记录和移除规则。",
-    flow: ["按课选词", "学习卡片", "四类练习", "错词复练"],
-    result: "整理约 8,889 条词汇、180 个词表，推进 8 版迭代，组织 15 名学生试用。波斯语智能教学创新团队获教师人工智能应用能力大赛一等奖。",
-    source: "小程序开发版与参赛材料。学习进度保存在本机，教师看板使用示例数据。三词练习为作品集交互演示。",
-    paths: [["教师如何布置作业", "以教材课次指定本周词表和练习范围。看板原型用完成率、高频错词和薄弱分类示范教师如何安排下一课复习。"], ["学生如何完成作业", "找到同一课，先读词卡，再逐题作答。比如认得词义却拼不出单词，就从错题本单独练拼写。"]],
-    future: "下一步先验证班级作业下发与结果回收，再把词表内容和练习规则分开，逐语种适配书写方向、输入和判题。"
+    context: '教师提出了词汇教学需求。词库足够大以后，学生仍然需要知道此刻练哪一题、上次错在哪里，以及什么时候可以结束复习。',
+    decision: '我把教师需求拆成开发任务和验收点，用结构化 Prompt 驱动 Cursor 与 Codex 协作。界面从堆叠题型改为每次只呈现一题，把作答结果直接连到错题记录和分类复练。',
+    flow: ['选择词表', '单题作答', '错题归类', '答对移除'],
+    result: '完成词库、四类练习和本地进度统计，组织 15 名学生试用。波斯语智能教学创新团队获教师人工智能应用能力大赛一等奖。',
+    source: '项目规模、角色、试用与奖项来自 11 月 19 日简历定稿。下方三词为作品集编写的交互示例。'
   },
   wardrobe: {
     name: 'My AI Wardrobe', role: 'A2A 智航队成员 · 产品方案与 Demo', date: '2026.08',
-    question: "智能穿搭助手｜换一双鞋，要保留用户已经做过的选择",
+    question: '用户只想换鞋，为什么要重做整套搭配？',
     metrics: [['2', '个 Agent 角色'], ['3', '人团队'], ['7', '版 Demo']],
-    context: "比赛设定了一次通勤搭配。用户认可外套、上衣和下装，只想调整鞋款。若每次都生成全套推荐，用户就得重新确认已经满意的部分。",
-    decision: "我参与划分两个 Agent 的职责。消费者 Agent 整理已确认的偏好，品牌 Agent 在约束下提供候选。用户提出“只换鞋”后，其他三件保持不变。验收时同时检查搭配结果和推荐理由是否一致。",
+    context: '通勤穿搭已经选好，用户只对鞋不满意。重新生成整套方案，会丢掉她刚刚做出的另外三个选择。',
+    decision: '我参与设计消费者 Agent 与品牌 Agent 的分工。前者整理用户确认过的任务偏好，后者按约束组织搭配。调整时把已认可的三件固定下来，将重选范围收窄到鞋。',
     flow: ['确认偏好', '生成搭配', '指定换鞋', '保留其余三件'],
-    result: "我把任务写成开发卡片，用 Codex 辅助完成 React / TypeScript 原型，验收聊天、推荐和规则说明页面。3 人团队迭代 7 版，获 2026 AI 先锋未来人才大赛优秀战队。",
-    source: "A2A 智航队 40 强赛方案与原型截图。换鞋是比赛演示情境，页面中的搭配为本地交互示例。"
+    result: '我用任务卡驱动 Codex 辅助开发 React / TypeScript 原型，验收聊天、推荐与机制说明三个路由。团队完成七版 Demo，获 2026 AI 先锋未来人才大赛优秀战队。',
+    source: '角色与成果来自简历定稿。截图、演示入口及限定通勤换鞋场景来自 A2A 智航队 40 强赛方案。'
   },
   kotonoha: {
-    name: "ことのは · 言の葉", role: '产品设计与搭建', date: '2026.11',
-    question: "日语综合学习平台｜从 N1 备考或一段日剧出发，练到能自己表达",
-    metrics: [["82", "份知识正文"], ["7,741", "条来源记录"], ["铜奖", "西外火山杯"]],
-    context: "备考者想弄懂一道文法题，日剧爱好者想知道一句台词能不能对同学说。两个人需要的第一步不同，最后都要在新语境里自己用一次。",
-    decision: "我用 Coze 搭建学伴“小鱼”。模型根据资料解释用法、回应追问，程序从已有题库匹配练习并判分。学习者可以核对来源、题干依据和错因，再决定复习什么。",
-    flow: ["理解语境", "追问用法", "练习或表达", "根据反馈修订"],
-    result: "完成应用部署、产品文档和路演。参赛版验证了文法答疑、组卷、判分与错题反馈，另展示了文化表达的回答与修订。个人项目获西外火山杯铜奖。",
-    source: "参赛应用、智能体说明文档与决赛路演。N1 是目前训练内容最完整的一条路径。",
-    paths: [["兴趣探索", "在“百景探索”读影视和网络用语卡片。以「エモい」为例，先看使用场合，再问“小鱼”换个听众是否自然。"], ["系统备考", "选择 N1 目标，完成诊断后练词汇、文法、读解与听解。答疑后做同考点练习，交卷查看错因，跟读时可录音回放。"], ["文化表达", "在“用日语讲中国”里选定听众，例如向日本同学介绍西安饮食。回答追问，再根据反馈改写，让对方更容易听懂。"]],
-    future: "按基础和目标组织听说读写，把影视对白、流行话题与日语母语者的自然说法编入分级任务。课堂版可让学生课前听读、课上讨论、课后改写同一份材料。"
+    name: 'ことのは', role: '产品设计与搭建', date: '2026.11',
+    question: '解释完一个 N1 知识点，学习者下一步做什么？',
+    metrics: [['82', '份知识正文'], ['7,741', '条来源记录']],
+    context: '一次日语答疑可以给出解释，却很难单靠一段解释判断学习者是否掌握。这个应用把检索、解释和练习放在同一条路径上。',
+    decision: '我用 Coze 搭建应用，整理知识正文与来源记录，让模型负责基于资料答疑，再把知识点接入题库匹配和程序判分。答错后可以进入复盘。',
+    flow: ['资料检索', '模型答疑', '题库匹配', '程序判分'],
+    result: '围绕诊断、专项训练与文化表达设计路径，接入日本百景及“用日语讲中国”，完成应用部署、产品文档与参赛展示。',
+    source: '项目规模、工作流和交付范围来自 11 月 19 日简历定稿。'
   },
   commerce: {
     name: '语贸云帆', role: '项目负责人', date: '2026.05 — 2026.06',
-    question: "中小商家出海服务｜从商品上架到人工接手海外咨询",
+    question: '八个人如何把跨境服务交成一个完整 Demo？',
     metrics: [['8', '人团队'], ['4', '个业务模块'], ['铜奖', '创新大赛校赛']],
-    context: "商家刚为商品准备好多语种介绍，海外买家就可能追问商品细节。客服能回答哪些问题，什么时候应交给人处理？我把一次买家咨询作为串起建店和客服的演示任务。",
-    decision: "我带领 8 人团队，按建店、商品本地化、多语客服、人工接管拆分工作。用 OpenSpec 任务卡明确各段要接收的信息和交付结果，协调开发与联调，再沿商家操作顺序检查页面衔接。",
+    context: '从商家建店到回答海外买家的提问，商品信息和客服上下文需要在不同模块之间交接。',
+    decision: '我把范围拆为建店、商品本地化、多语客服和人工接管四块，用 OpenSpec 任务卡写清任务边界，用工作流 Skill 约定交接方式，协调 Codex 实现、Cursor 验收与 GitHub 交接。',
     flow: ['建店', '商品本地化', '多语客服', '人工接管'],
-    result: "团队交付可操作的前端原型，经 GitHub 完成交接，获中国国际大学生创新大赛（2026）校赛铜奖。",
-    source: "参赛原型与工程说明。上架、回复、置信度和人工接管均使用模拟数据。",
-    paths: [["试一次转人工", "从商品页进入咨询演示，查看回复和转人工提示。切换到人工处理时，观察接手者能看到哪些信息，还需要向买家确认什么。"]]
+    result: '统筹八人团队完成平台 Demo，获中国国际大学生创新大赛（2026）校赛铜奖。',
+    source: '团队规模、模块、协作方式与获奖记录来自 11 月 19 日简历定稿。'
   },
   beauty: {
     name: '美无定式·译美', role: '项目负责人', date: '2026.10',
-    question: "包容性美妆助手｜从一次选唇色开始，让用户比较、纠正和决定",
+    question: '当感官或身体条件不同，如何保留选择和纠正的空间？',
     metrics: [['用户研究', '需求与障碍'], ['Demo', '交互原型'], ['演示视频', '参赛材料']],
-    context: "“想显得精神一点”可能对应许多唇色。预算、场合、对闪粒的偏好，以及能否看清试色图，都会影响选择。设计时，我把重点放在用户怎样说清差别、修改建议。",
-    decision: "我调研使用障碍、竞品和可行技术，把用户已经确认的条件、产品资料和待确认的信息分开。只有答案会改变候选时才追问。用户纠正偏好后，重新解释候选差异，保留自己决定的空间。",
-    flow: ["说明场合", "比较候选", "纠正偏好", "自主决定"],
-    result: "完成唇部选择交互原型、演示视频和欧莱雅美妆科技黑客松参赛材料。",
-    source: "译美产品方案、交互原型与参赛短片。选唇色为方案中的示例情境。",
-    paths: [["示例 · 面试前挑唇色", "先说明面试场合和预算，再补充“不喜欢闪粒”。比较前后两次解释，看预算有没有保留、新偏好能否改变建议。"]]
+    context: '感官和身体条件会影响美妆信息的获取与操作。项目从这些具体障碍入手，研究人们怎样理解建议、做出选择、表达反馈。',
+    decision: '我开展用户、竞品与技术研究，将需求整理为三种交互动作：获得知识支持、自主选择、根据反馈纠正。',
+    flow: ['理解建议', '自主选择', '反馈纠正'],
+    result: '完成美妆交互 Demo、演示视频及欧莱雅美妆科技黑客松参赛交付。',
+    source: '研究、设计和参赛交付范围来自 11 月 19 日简历定稿。'
   }
 };
 
@@ -144,11 +138,7 @@ function wardrobeEvidence() {
 function renderCase(id) {
   const p = projects[id];
   const next = caseIds[(caseIds.indexOf(id) + 1) % caseIds.length];
-  const paths = (p.paths || []).map(([label, text]) =>
-    '<details class="route"><summary>' + label + '</summary><p>' + text + '</p></details>'
-  ).join('');
-  const future = p.future ? '<h3>下一步设计</h3><p>' + p.future + '</p>' : '';
-  content.innerHTML = '<div class="case-body"><div class="case-eyebrow">' + p.role + '　/　' + p.date + '</div><h2 id="case-title" tabindex="-1">' + p.name + '</h2><p class="case-question">' + p.question + '</p><div class="metrics">' + p.metrics.map(([value,label]) => '<div class="metric"><strong>' + value + '</strong><small>' + label + '</small></div>').join('') + '</div><h3>使用场景</h3><p>' + p.context + '</p>' + paths + '<h3>我的产品决策</h3><p>' + p.decision + '</p><div class="flow">' + p.flow.map(step => '<span>' + step + '</span>').join('') + '</div>' + (id === 'persian' ? quizPanel() : id === 'wardrobe' ? wardrobePanel() : '') + '<h3>交付与结果</h3><p>' + p.result + '</p>' + future + (id === 'wardrobe' ? wardrobeEvidence() : '') + '<p class="source">' + p.source.replace('下方三词','页面中的三词') + '</p><a class="next-case" href="#case-' + next + '">下一项 · ' + projects[next].name + '</a></div>';
+  content.innerHTML = '<div class="case-body"><div class="case-eyebrow">' + p.role + '　/　' + p.date + '</div><h2 id="case-title" tabindex="-1">' + p.name + '</h2><p class="case-question">' + p.question + '</p><div class="metrics">' + p.metrics.map(([value,label]) => '<div class="metric"><strong>' + value + '</strong><small>' + label + '</small></div>').join('') + '</div><h3>使用场景</h3><p>' + p.context + '</p><h3>我的产品决策</h3><p>' + p.decision + '</p><div class="flow">' + p.flow.map(step => '<span>' + step + '</span>').join('') + '</div>' + (id === 'persian' ? quizPanel() : id === 'wardrobe' ? wardrobePanel() : '') + '<h3>交付与结果</h3><p>' + p.result + '</p>' + (id === 'wardrobe' ? wardrobeEvidence() : '') + '<p class="source">' + p.source.replace('下方三词','页面中的三词') + '</p><a class="next-case" href="#case-' + next + '">下一项 · ' + projects[next].name + '</a></div>';
   const product = document.querySelector('[data-product="' + id + '"]');
   if (product) {
     const actions = document.createElement('div');
@@ -162,7 +152,7 @@ function renderCase(id) {
       wardrobe: '飞书参赛原型 · 通勤搭配与局部换鞋。可能需要登录飞书。',
       kotonoha: 'Coze 参赛应用 · 首次使用可选择“语言爱好者”，进入百景探索。',
       commerce: '团队比赛原型 · 可试商品上架、客服回复与人工接管，使用模拟数据。',
-      beauty: '千问参赛原型 · 从唇色选择开始体验。'
+      beauty: '千问参赛原型 · 在新标签页打开。'
     }[id] || '';
     actions.append(note);
     content.querySelector('.case-question').after(actions);
@@ -173,7 +163,7 @@ function renderCase(id) {
   }
   if (id === 'persian') {
     const screens = document.querySelector('#persian-screens').content.cloneNode(true);
-    content.querySelector('.demo').after(screens);
+    content.querySelector('.case-actions').after(screens);
     resetQuiz();
   }
   shoeIndex = 0;
